@@ -47,16 +47,22 @@ const RevealBase = ({
 
     const { hidden, visible } = variants;
 
+    // If already in or above viewport on mount, keep immediately visible
+    if (el.getBoundingClientRect().top <= window.innerHeight * 0.98) {
+      return;
+    }
+
     // Hide AFTER React renders (prevents blank flash from SSR opacity:0)
     gsap.set(el, hidden);
 
     // Animates when visible in viewport
     gsap.to(el, {
       ...visible,
+      duration: Math.min(visible.duration ?? 0.4, 0.4),
       delay,
       scrollTrigger: {
         trigger: el,
-        start: "top 85%",
+        start: "top 98%",
         toggleActions: "play none none none",
         once: true,
       },

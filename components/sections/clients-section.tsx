@@ -103,7 +103,7 @@ export function ClientsSection() {
       </div>
 
       <div className="relative z-10 mx-auto mt-10 max-w-5xl">
-        <VideoFrame src="/videos/clients.mp4" caption={t("videoCaption")} />
+        <VideoFrame src="/images/client-showcase.webp" caption={t("videoCaption")} />
       </div>
 
       <div

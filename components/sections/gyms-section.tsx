@@ -42,37 +42,7 @@ export function GymsSection() {
   const locale = useLocale();
 
   const sectionRef = useRef<HTMLDivElement>(null);
-  const zoomTrackRef = useRef<HTMLDivElement>(null);
-  const videoWrapperRef = useRef<HTMLDivElement>(null);
   const featuresRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    const zoomTrack = zoomTrackRef.current;
-    const videoWrapper = videoWrapperRef.current;
-    if (!zoomTrack || !videoWrapper) return;
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    // Viewport Pinned Video Zoom-Out effect
-    gsap.fromTo(
-      videoWrapper,
-      { scale: 1.35, borderRadius: "0px" },
-      {
-        scale: 1.0,
-        borderRadius: "24px",
-        ease: "none",
-        scrollTrigger: {
-          trigger: zoomTrack,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true,
-          pin: true,
-          pinSpacing: true,
-        },
-      }
-    );
-  }, { scope: sectionRef });
 
   useGSAP(() => {
     const el = featuresRef.current;
@@ -84,20 +54,21 @@ export function GymsSection() {
     const cards = el.querySelectorAll(".reveal-item");
     if (!cards.length) return;
 
-    // Set initial states
-    gsap.set(cards, { opacity: 0, y: 20 });
+    // Set initial states only if below viewport
+    if (el.getBoundingClientRect().top <= window.innerHeight * 0.98) return;
+    gsap.set(cards, { opacity: 0, y: 16 });
 
     // Animate and stagger features on scroll
     gsap.to(cards, {
       opacity: 1,
       y: 0,
-      duration: 0.6,
+      duration: 0.35,
       ease: "power2.out",
-      stagger: 0.1,
+      stagger: 0.06,
       clearProps: "transform",
       scrollTrigger: {
         trigger: el,
-        start: "top 85%",
+        start: "top 98%",
         toggleActions: "play none none none",
         once: true,
       },
@@ -139,15 +110,9 @@ export function GymsSection() {
         />
       </div>
 
-      {/* 2. Zoom Track (Pins viewport and zooms out video) */}
-      <div ref={zoomTrackRef} className="relative z-10 w-full mb-10 h-full">
-        <div className="sticky top-0 left-0 flex  w-full items-center justify-center overflow-hidden">
-          <div className="relative w-full max-w-5xl aspect-video overflow-hidden rounded-3xl">
-            <div ref={videoWrapperRef} className="w-full h-full origin-center overflow-hidden">
-              <VideoFrame src="/videos/gyms.mp4" caption={t("videoCaption")} className="w-full h-full object-cover" />
-            </div>
-          </div>
-        </div>
+      {/* 2. Showcase Image */}
+      <div className="relative z-10 mx-auto mt-10 mb-10 max-w-5xl">
+        <VideoFrame src="/images/gym-showcase.webp" caption={t("videoCaption")} />
       </div>
 
       {/* 3. Features & CTA (Scrolls up naturally below video) */}

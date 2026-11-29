@@ -38,14 +38,14 @@
       },
       "hiring": {
         "title": "Hire Top Coaches",
-        "desc": "Post jobs and connect with verified coaches ready to grow your community."
+        "desc": "Post open roles, review coach applications and CVs, and message top candidates directly."
       },
       "insights": {
         "title": "Track Performance",
         "desc": "Understand your members and growth with clear, real-time insights."
       }
     },
-    "videoCaption": "See how gyms grow with GymSpot",
+    "videoCaption": "Verified gym profile showcasing your facility, member count, plans, and gallery on GymSpot",
     "cta": "Go to Gyms"
   },
   "Coaches": {
@@ -55,7 +55,7 @@
     "features": {
       "profile": {
         "title": "A Profile That Sells",
-        "desc": "Show off your specialties, certifications, and client transformations in one place."
+        "desc": "Highlight your years of experience, specializations, certifications, and client transformation gallery in one place."
       },
       "jobs": {
         "title": "Find Jobs Fast",
@@ -70,17 +70,17 @@
         "desc": "Chat, schedule, and manage clients without juggling a dozen apps."
       }
     },
-    "videoCaption": "Meet coaches thriving on GymSpot",
+    "videoCaption": "Verified coach profile showcasing experience, specializations, and transformation gallery",
     "cta": "Go to Coaches"
   },
   "Clients": {
     "label": "For Clients",
     "title": "Find Your Gym. Find Your Coach. Crush Your Goals.",
-    "description": "Discover gyms near you, compare memberships, and connect with the coach who gets your goals. GymSpot makes starting — and sticking with — your fitness journey effortless.",
+    "description": "Explore interactive muscle-by-muscle workout guides, use built-in fitness calculators, discover gyms near you, and connect with certified coaches who match your goals.",
     "features": {
       "discover": {
-        "title": "Discover & Compare",
-        "desc": "Browse gyms and coaches with real photos, plans, and reviews you can trust."
+        "title": "Discover & Train",
+        "desc": "Tap any muscle for guided exercises and sets, or browse gyms and coaches with real photos and plans."
       },
       "match": {
         "title": "Find Your Match",
@@ -91,7 +91,7 @@
         "desc": "Message gyms and coaches directly and start training without the back-and-forth."
       }
     },
-    "videoCaption": "See how members find their fit on GymSpot",
+    "videoCaption": "Interactive Train by Muscle guide and smart workout tools on GymSpot",
     "cta": "Find Your Fit"
   },
   "Cta": {
