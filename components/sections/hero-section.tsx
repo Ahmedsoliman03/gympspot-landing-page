@@ -87,7 +87,7 @@ export function HeroSection() {
   }, { scope: containerRef });
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-20 pt-32 sm:px-6">
+    <section className="relative flex items-center justify-center overflow-hidden px-4 pb-14 pt-32 sm:px-6">
       {/* Ambient background glows */}
       <div
         aria-hidden
