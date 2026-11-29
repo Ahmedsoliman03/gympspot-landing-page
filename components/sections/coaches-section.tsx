@@ -48,7 +48,8 @@ export function CoachesSection() {
     if (!el) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    const isMobile = window.innerWidth < 768;
+    if (prefersReducedMotion || isMobile) return;
 
     const cards = el.querySelectorAll(".reveal-item");
     if (!cards.length) return;

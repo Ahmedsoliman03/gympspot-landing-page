@@ -39,7 +39,8 @@ export function HeroSection() {
     if (!container) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) {
+    const isMobile = window.innerWidth < 768;
+    if (prefersReducedMotion || isMobile) {
       return;
     }
 
@@ -51,21 +52,21 @@ export function HeroSection() {
 
     // 1. Badge entry
     tl.fromTo(badge,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.6 }
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.35 }
     );
 
-    // 2. CTAs entry (delayed slightly after title reveal)
+    // 2. CTAs entry
     tl.fromTo(ctas,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.6 },
-      "+=0.4"
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.35 },
+      "-=0.2"
     );
 
     // 3. Stats container entry
     tl.fromTo(stats,
-      { opacity: 0, y: 28 },
-      { opacity: 1, y: 0, duration: 0.6 },
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.35 },
       "-=0.2"
     );
 
@@ -88,14 +89,14 @@ export function HeroSection() {
 
   return (
     <section className="relative flex items-center justify-center overflow-hidden px-4 pb-14 pt-24 sm:px-6 sm:pt-32">
-      {/* Ambient background glows */}
+      {/* Ambient background glows (radial-gradient avoids expensive mobile blur passes) */}
       <div
         aria-hidden
-        className="glow-blob animate-glow-drift absolute -top-32 start-1/4 h-[36rem] w-[36rem] rounded-full bg-primary/20 blur-[120px]"
+        className="glow-blob md:animate-glow-drift pointer-events-none absolute -top-32 start-1/4 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(34,197,94,0.18)_0%,transparent_70%)]"
       />
       <div
         aria-hidden
-        className="glow-blob animate-glow-drift-slow absolute -bottom-40 end-1/4 h-[32rem] w-[32rem] rounded-full bg-primary/10 blur-[120px]"
+        className="glow-blob md:animate-glow-drift-slow pointer-events-none absolute -bottom-40 end-1/4 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(34,197,94,0.10)_0%,transparent_70%)]"
       />
       <div
         aria-hidden

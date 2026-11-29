@@ -28,7 +28,8 @@ export function SplitText({ text, className, as = "div", delay = 0 }: SplitTextP
     if (!el) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return; // words are already visible by default
+    const isMobile = window.innerWidth < 768;
+    if (prefersReducedMotion || isMobile) return; // words are already visible by default
 
     const words = el.querySelectorAll(".split-word-inner");
     if (!words.length) return;

@@ -29,7 +29,7 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-[100] px-4 py-3 transition-all duration-300 sm:px-6 md:px-12 sm:py-4",
           scrolled
-            ? "bg-background/80 shadow-2xl shadow-black/50 backdrop-blur-xl"
+            ? "bg-background/95 shadow-2xl shadow-black/50 md:bg-background/80 md:backdrop-blur-md"
             : "bg-transparent"
         )}
       >
@@ -77,7 +77,7 @@ export function Navbar() {
       {/* Mobile menu */}
       <div
         className={cn(
-          "fixed inset-0 z-[99] flex flex-col bg-background/95 px-6 pb-8 pt-24 backdrop-blur-2xl transition-all duration-300 md:hidden",
+          "fixed inset-0 z-[99] flex flex-col bg-background/98 px-6 pb-8 pt-24 transition-all duration-200 md:hidden",
           open
             ? "translate-x-0 opacity-100"
             : "pointer-events-none translate-x-full opacity-0"

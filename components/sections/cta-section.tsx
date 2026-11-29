@@ -23,7 +23,7 @@ export function CtaSection() {
         {/* Glow accents */}
         <div
           aria-hidden
-          className="glow-blob animate-glow-drift absolute -top-24 start-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/25 blur-[100px]"
+          className="glow-blob md:animate-glow-drift pointer-events-none absolute -top-24 start-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(34,197,94,0.22)_0%,transparent_70%)]"
         />
         <div
           aria-hidden
