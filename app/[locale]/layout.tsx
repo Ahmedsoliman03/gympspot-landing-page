@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { GeistSans } from "geist/font/sans";
 import localFont from "next/font/local";
 import { routing } from "@/i18n/routing";
@@ -39,6 +40,7 @@ const almarai = localFont({
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export async function generateMetadata({
   params,
@@ -129,6 +131,7 @@ export default async function LocaleLayout({
             </MotionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
+        {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
       </body>
     </html>
   );

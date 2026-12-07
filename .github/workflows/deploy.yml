@@ -37,6 +37,7 @@ jobs:
           build-args: |
             NEXT_PUBLIC_APP_URL=https://gymspot.fit/platform
             NEXT_PUBLIC_SITE_URL=https://gymspot.fit
+            NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID || secrets.NEXT_PUBLIC_GA_ID }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
